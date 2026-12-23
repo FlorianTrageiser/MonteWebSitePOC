@@ -75,3 +75,4 @@ main>.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100
 /* Aufgeklapptes Handymenü in WordPress */
 .wp-block-navigation__responsive-container.is-menu-open.is-menu-open{padding:20px var(--gut);background:var(--paper)}
 .is-menu-open .wp-block-navigation-item{font:400 38px/1.1 "Instrument Serif",Georgia,serif}
+.top .is-menu-open .wp-block-navigation-item a{padding:10px 0;text-underline-offset:.18em}
