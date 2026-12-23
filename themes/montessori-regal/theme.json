@@ -13,37 +13,47 @@
         {
           "slug": "wall",
           "name": "Wall",
-          "color": "#4b1836"
+          "color": "#dde2d8"
         },
         {
-          "slug": "wall2",
-          "name": "Wall2",
-          "color": "#3a1029"
+          "slug": "back",
+          "name": "Back",
+          "color": "#f3eee4"
+        },
+        {
+          "slug": "shade",
+          "name": "Shade",
+          "color": "#5a5f5433"
+        },
+        {
+          "slug": "deep",
+          "name": "Deep",
+          "color": "#40574b"
         },
         {
           "slug": "birch",
           "name": "Birch",
-          "color": "#edcd9e"
-        },
-        {
-          "slug": "edge",
-          "name": "Edge",
-          "color": "#c99a62"
+          "color": "#e6d9c4"
         },
         {
           "slug": "rug",
           "name": "Rug",
-          "color": "#f6f1e7"
+          "color": "#faf7f0"
+        },
+        {
+          "slug": "rand",
+          "name": "Rand",
+          "color": "#8fa5a6"
         },
         {
           "slug": "ink",
           "name": "Ink",
-          "color": "#2d1022"
+          "color": "#2c332e"
         },
         {
-          "slug": "gold",
-          "name": "Gold",
-          "color": "#f0b93a"
+          "slug": "oat",
+          "name": "Oat",
+          "color": "#ece6da"
         },
         {
           "slug": "focus",
