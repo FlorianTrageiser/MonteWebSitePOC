@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Erzeugt
   docs/            statische Vorschau (GitHub Pages) aller Entwürfe
-  themes/<name>/   je ein WordPress-Block-Theme für die Entwürfe 1 bis 5
+  themes/<name>/   je je ein WordPress-Block-Theme pro Entwurf
 
 Aufruf:  python3 build/build.py
 """
@@ -20,7 +20,7 @@ from common import header, footer, subpage, termine_page, kontakt_page  # noqa: 
 from versions import VERSIONS  # noqa: E402
 import versions3  # noqa: E402
 
-NEW = list(versions3.VERSIONS.values())  # Entwürfe 6 bis 8, nur Vorschau, noch ohne WordPress-Theme
+NEW = list(versions3.VERSIONS.values())  # Entwürfe 6 bis 8
 ALL = VERSIONS + NEW
 versions3.BAR[:] = [(v["slug"], v["name"]) for v in ALL]
 
@@ -118,8 +118,8 @@ def render_preview(v):
 
 
 def render_new():
-    fonts = os.path.join(DOCS, "assets", "fonts")
-    shutil.copytree(os.path.join(HERE, "assets", "fonts"), fonts, dirs_exist_ok=True)
+    for d in ("fonts", "material"):
+        shutil.copytree(os.path.join(HERE, "assets", d), os.path.join(DOCS, "assets", d), dirs_exist_ok=True)
     base = open(os.path.join(HERE, "css", "base3.css")).read()
     for slug, render in versions3.RENDER.items():
         out = os.path.join(DOCS, slug)
@@ -191,7 +191,7 @@ und Unterseiten für Kinderhaus, Schule, Verein, Termine und Kontakt. Einfach an
 {''.join(cards)}
 </div>
 <p class="note">Hinweis: Das sind Entwürfe zur Ansicht. Fotos werden von montessori-erding.de geladen,
-Termine und Texte bitte vor einer Veröffentlichung prüfen. Die Entwürfe 1 bis 5 liegen auch als WordPress-Theme im Repository.</p>
+Termine und Texte bitte vor einer Veröffentlichung prüfen. Jeder Entwurf liegt auch als WordPress-Theme im Repository.</p>
 </div>
 <script>
 function fit(){{document.querySelectorAll('.ov-thumb').forEach(t=>t.style.setProperty('--s',t.clientWidth/1366))}}
@@ -240,6 +240,84 @@ def theme_json(v):
         ],
         "customTemplates": [],
     }
+
+
+def write_templates(w, slug):
+    """Seitenvorlagen, die alle Themes gleich haben."""
+    w("parts/header.html", f'<!-- wp:pattern {{"slug":"{slug}/header"}} /-->\n')
+    w("parts/footer.html", f'<!-- wp:pattern {{"slug":"{slug}/footer"}} /-->\n')
+    hdr = '<!-- wp:template-part {"slug":"header","area":"header","tagName":"div"} /-->'
+    ftr = '<!-- wp:template-part {"slug":"footer","area":"footer","tagName":"div"} /-->'
+    w("templates/front-page.html", f"""{hdr}
+<!-- wp:group {{"tagName":"main","anchor":"main","layout":{{"type":"default"}}}} -->
+<main id="main" class="wp-block-group">
+<!-- wp:pattern {{"slug":"{slug}/home"}} /-->
+</main>
+<!-- /wp:group -->
+{ftr}
+""")
+    w("templates/page.html", f"""{hdr}
+<!-- wp:group {{"tagName":"main","anchor":"main","layout":{{"type":"default"}}}} -->
+<main id="main" class="wp-block-group">
+<!-- wp:post-content {{"layout":{{"type":"default"}}}} /-->
+</main>
+<!-- /wp:group -->
+{ftr}
+""")
+    single = f"""{hdr}
+<!-- wp:group {{"tagName":"main","anchor":"main","className":"article","layout":{{"type":"default"}}}} -->
+<main id="main" class="wp-block-group article">
+<!-- wp:post-date {{"className":"kicker"}} /-->
+<!-- wp:post-title {{"level":1}} /-->
+<!-- wp:post-featured-image /-->
+<!-- wp:post-content {{"layout":{{"type":"constrained"}}}} /-->
+</main>
+<!-- /wp:group -->
+{ftr}
+"""
+    w("templates/single.html", single)
+    w("templates/index.html", f"""{hdr}
+<!-- wp:group {{"tagName":"main","anchor":"main","className":"article","layout":{{"type":"default"}}}} -->
+<main id="main" class="wp-block-group article">
+<!-- wp:heading {{"level":1}} -->
+<h1 class="wp-block-heading">Aktuelles</h1>
+<!-- /wp:heading -->
+<!-- wp:query {{"queryId":1,"query":{{"perPage":10,"postType":"post","inherit":true}},"className":"news-grid"}} -->
+<div class="wp-block-query news-grid">
+<!-- wp:post-template -->
+<!-- wp:group {{"className":"news-card","layout":{{"type":"default"}}}} -->
+<div class="wp-block-group news-card">
+<!-- wp:post-date {{"className":"news-meta"}} /-->
+<!-- wp:post-title {{"level":3,"isLink":true}} /-->
+<!-- wp:post-excerpt /-->
+</div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+<!-- wp:query-pagination /-->
+</div>
+<!-- /wp:query -->
+</main>
+<!-- /wp:group -->
+{ftr}
+""")
+
+
+def theme_readme(v):
+    slug = v["theme"]
+    return f"""# Montessori Erding – {v['name']} ({v['claim']})
+
+{v['desc']}
+
+## Installation
+
+1. Ordner `{slug}` als ZIP packen und unter *Design → Themes → Theme hochladen* installieren.
+2. Seiten anlegen: Kinderhaus, Schule, Verein, Termine, Kontakt (Titelform = Adresse, z. B. `/kinderhaus/`).
+3. Beim Anlegen einer Seite schlägt WordPress die passende Vorlage („Seite: Kinderhaus“ …) vor.
+4. Unter *Einstellungen → Lesen* eine statische Startseite wählen – sie nutzt automatisch die Vorlage `front-page`.
+
+Alle Abschnitte sind normale WordPress-Blöcke (Gruppen, Überschriften, Absätze, Buttons, Bilder)
+und können im Editor bearbeitet werden. Die Gestaltung steckt in `style.css`.
+"""
 
 
 def render_theme(v):
@@ -309,80 +387,106 @@ add_action( 'init', function () {{
         with open(os.path.join(tdir, "patterns", f"{name}.php"), "w") as f:
             f.write(php_pattern(f"{slug}/{name}", f"Seite: {title}", R(page_tree(v, key), c), "montessori", extra))
     w = lambda p, s: open(os.path.join(tdir, p), "w").write(s)  # noqa: E731
-    w("parts/header.html", f'<!-- wp:pattern {{"slug":"{slug}/header"}} /-->\n')
-    w("parts/footer.html", f'<!-- wp:pattern {{"slug":"{slug}/footer"}} /-->\n')
-    hdr = '<!-- wp:template-part {"slug":"header","area":"header","tagName":"div"} /-->'
-    ftr = '<!-- wp:template-part {"slug":"footer","area":"footer","tagName":"div"} /-->'
-    w("templates/front-page.html", f"""{hdr}
-<!-- wp:group {{"tagName":"main","anchor":"main","layout":{{"type":"default"}}}} -->
-<main id="main" class="wp-block-group">
-<!-- wp:pattern {{"slug":"{slug}/home"}} /-->
-</main>
-<!-- /wp:group -->
-{ftr}
-""")
-    w("templates/page.html", f"""{hdr}
-<!-- wp:group {{"tagName":"main","anchor":"main","layout":{{"type":"default"}}}} -->
-<main id="main" class="wp-block-group">
-<!-- wp:post-content {{"layout":{{"type":"default"}}}} /-->
-</main>
-<!-- /wp:group -->
-{ftr}
-""")
-    single = f"""{hdr}
-<!-- wp:group {{"tagName":"main","anchor":"main","className":"article","layout":{{"type":"default"}}}} -->
-<main id="main" class="wp-block-group article">
-<!-- wp:post-date {{"className":"kicker"}} /-->
-<!-- wp:post-title {{"level":1}} /-->
-<!-- wp:post-featured-image /-->
-<!-- wp:post-content {{"layout":{{"type":"constrained"}}}} /-->
-</main>
-<!-- /wp:group -->
-{ftr}
-"""
-    w("templates/single.html", single)
-    w("templates/index.html", f"""{hdr}
-<!-- wp:group {{"tagName":"main","anchor":"main","className":"article","layout":{{"type":"default"}}}} -->
-<main id="main" class="wp-block-group article">
-<!-- wp:heading {{"level":1}} -->
-<h1 class="wp-block-heading">Aktuelles</h1>
-<!-- /wp:heading -->
-<!-- wp:query {{"queryId":1,"query":{{"perPage":10,"postType":"post","inherit":true}},"className":"news-grid"}} -->
-<div class="wp-block-query news-grid">
-<!-- wp:post-template -->
-<!-- wp:group {{"className":"news-card","layout":{{"type":"default"}}}} -->
-<div class="wp-block-group news-card">
-<!-- wp:post-date {{"className":"news-meta"}} /-->
-<!-- wp:post-title {{"level":3,"isLink":true}} /-->
-<!-- wp:post-excerpt /-->
-</div>
-<!-- /wp:group -->
-<!-- /wp:post-template -->
-<!-- wp:query-pagination /-->
-</div>
-<!-- /wp:query -->
-</main>
-<!-- /wp:group -->
-{ftr}
-""")
+    write_templates(w, slug)
     shutil.copy(os.path.join(HERE, "assets", "logo-figuren.png"), os.path.join(tdir, "assets", "logo-figuren.png"))
     shot = os.path.join(HERE, "assets", "screens", f'{v["slug"]}.jpg')
     if os.path.exists(shot):
         shutil.copy(shot, os.path.join(tdir, "screenshot.jpg"))
-    w("README.md", f"""# Montessori Erding – {v['name']} ({v['claim']})
+    w("README.md", theme_readme(v))
 
-{v['desc']}
 
-## Installation
+THEME_CSS = """
+/* WordPress-Anpassungen */
+.wp-site-blocks{padding:0;position:relative}
+.wp-site-blocks > * + *{margin-block-start:0}
+.wp-block-image{margin:0}
+.wp-block-image img{vertical-align:top}
+.top .wp-block-navigation{flex:none}
+.top .wp-block-navigation__container{gap:4px 28px}
+.wp-block-navigation__responsive-container.is-menu-open{color:var(--ink);background:#fff}
+.admin-bar .wp-block-navigation__responsive-container.is-menu-open{top:46px}
+@media(max-width:900px){.top nav a{border:0}}
+.article{width:min(760px,100% - 2*var(--gut));margin:0 auto;padding-block:clamp(48px,7vw,96px)}
+.home .wp-site-blocks>main{padding:0}
+.article>*+*{margin-top:18px}
+.news-card{padding-block:20px;border-bottom:1px solid}
+"""
 
-1. Ordner `{slug}` als ZIP packen und unter *Design → Themes → Theme hochladen* installieren.
-2. Seiten anlegen: Kinderhaus, Schule, Verein, Termine, Kontakt (Titelform = Adresse, z. B. `/kinderhaus/`).
-3. Beim Anlegen einer Seite schlägt WordPress die passende Vorlage („Seite: Kinderhaus“ …) vor.
-4. Unter *Einstellungen → Lesen* eine statische Startseite wählen – sie nutzt automatisch die Vorlage `front-page`.
 
-Alle Abschnitte sind normale WordPress-Blöcke (Gruppen, Überschriften, Absätze, Buttons, Bilder)
-und können im Editor bearbeitet werden. Die Gestaltung steckt in `style.css`.
+def render_theme3(v):
+    """WordPress-Theme für einen der Entwürfe 6 bis 8."""
+    slug, name = v["theme"], v["name"]
+    tdir = os.path.join(THEMES, slug)
+    if os.path.exists(tdir):
+        shutil.rmtree(tdir)
+    for sub in ("templates", "parts", "patterns", "assets/fonts"):
+        os.makedirs(os.path.join(tdir, sub))
+    w = lambda p, s: open(os.path.join(tdir, p), "w").write(s)  # noqa: E731
+    parts = versions3.wp_parts(v["slug"])
+    css = open(os.path.join(HERE, "css", "base3.css")).read().split("/* Nur Vorschau */")[0]
+    css += open(os.path.join(HERE, "css", f'{v["slug"]}.css')).read()
+    faces = "".join(f"@font-face{{font-family:'{n}';src:url(assets/fonts/{f}.woff2) format('woff2');font-weight:{g};font-display:swap}}\n"
+                    for n, f, g in v["fonts"])
+    w("style.css", f"""/*
+Theme Name: Montessori Erding – {name}
+Theme URI: https://github.com/FlorianTrageiser/MonteWebSitePOC
+Author: Montessori-Verein Landkreis Erding e. V.
+Description: Entwurf „{name}“ ({v['claim']}). {v['desc']}
+Version: 0.1.0
+Requires at least: 6.6
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: {slug}
+*/
+{faces}{css.replace("../assets/", "assets/")}{THEME_CSS}""")
+    w("theme.json", json.dumps(theme_json(v), ensure_ascii=False, indent=2))
+    w("assets/theme.js", parts["js"])
+    for _, f, _ in v["fonts"]:
+        shutil.copy(os.path.join(HERE, "assets", "fonts", f + ".woff2"), os.path.join(tdir, "assets", "fonts"))
+    shutil.copy(os.path.join(HERE, "assets", "logo-figuren.png"), os.path.join(tdir, "assets"))
+    if v["slug"] == "v8":
+        shutil.copytree(os.path.join(HERE, "assets", "material"), os.path.join(tdir, "assets", "material"),
+                        ignore=shutil.ignore_patterns("*.json"))
+    shutil.copy(os.path.join(HERE, "assets", "screens", f'{v["slug"]}.jpg'), os.path.join(tdir, "screenshot.jpg"))
+    w("functions.php", f"""<?php
+/**
+ * Montessori Erding – {name}
+ */
+
+add_action( 'wp_enqueue_scripts', function () {{
+	$version = wp_get_theme()->get( 'Version' );
+	wp_enqueue_style( '{slug}', get_stylesheet_uri(), array(), $version );
+	wp_enqueue_script( '{slug}', get_theme_file_uri( 'assets/theme.js' ), array(), $version, array( 'in_footer' => true ) );
+}} );
+
+add_filter( 'body_class', function ( $classes ) {{
+	if ( ! is_front_page() ) {{
+		$classes[] = 'sub';
+	}}
+	if ( is_page() ) {{
+		$classes[] = 'p-' . get_post_field( 'post_name', get_queried_object_id() );
+	}}
+	return $classes;
+}} );
+
+add_action( 'after_setup_theme', function () {{
+	add_editor_style( 'style.css' );
+}} );
+
+add_action( 'init', function () {{
+	register_block_pattern_category( 'montessori', array( 'label' => 'Montessori Erding' ) );
+}} );
 """)
+    w("patterns/header.php", php_pattern(f"{slug}/header", "Kopfbereich", parts["header"], "header", "\n * Block Types: core/template-part/header"))
+    w("patterns/footer.php", php_pattern(f"{slug}/footer", "Fußbereich", parts["footer"], "footer", "\n * Block Types: core/template-part/footer"))
+    for key, title in TITLES.items():
+        n = "home" if key == "index" else f"seite-{key}"
+        extra = "" if key == "index" else "\n * Post Types: page\n * Block Types: core/post-content"
+        w(f"patterns/{n}.php", php_pattern(f"{slug}/{n}", f"Seite: {title}", parts["pages"][key], "montessori", extra))
+    write_templates(w, slug)
+    w("README.md", theme_readme(v))
 
 
 def zip_theme(v):
@@ -457,6 +561,9 @@ def main():
     for v in VERSIONS:
         render_preview(v)
         render_theme(v)
+        zip_theme(v)
+    for v in NEW:
+        render_theme3(v)
         zip_theme(v)
     render_new()
     render_overview()

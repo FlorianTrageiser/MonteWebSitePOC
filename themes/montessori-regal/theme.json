@@ -1,0 +1,85 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "useRootPaddingAwareAlignments": false,
+    "layout": {
+      "contentSize": "760px",
+      "wideSize": "1240px"
+    },
+    "color": {
+      "palette": [
+        {
+          "slug": "wall",
+          "name": "Wall",
+          "color": "#4b1836"
+        },
+        {
+          "slug": "wall2",
+          "name": "Wall2",
+          "color": "#3a1029"
+        },
+        {
+          "slug": "birch",
+          "name": "Birch",
+          "color": "#edcd9e"
+        },
+        {
+          "slug": "edge",
+          "name": "Edge",
+          "color": "#c99a62"
+        },
+        {
+          "slug": "rug",
+          "name": "Rug",
+          "color": "#f6f1e7"
+        },
+        {
+          "slug": "ink",
+          "name": "Ink",
+          "color": "#2d1022"
+        },
+        {
+          "slug": "gold",
+          "name": "Gold",
+          "color": "#f0b93a"
+        },
+        {
+          "slug": "focus",
+          "name": "Focus",
+          "color": "#1f5fa8"
+        }
+      ],
+      "defaultPalette": false,
+      "defaultGradients": false
+    },
+    "typography": {
+      "defaultFontSizes": false
+    }
+  },
+  "styles": {
+    "spacing": {
+      "blockGap": "0px",
+      "padding": {
+        "top": "0",
+        "bottom": "0",
+        "left": "0",
+        "right": "0"
+      }
+    }
+  },
+  "templateParts": [
+    {
+      "name": "header",
+      "title": "Kopfbereich",
+      "area": "header"
+    },
+    {
+      "name": "footer",
+      "title": "Fußbereich",
+      "area": "footer"
+    }
+  ],
+  "customTemplates": []
+}

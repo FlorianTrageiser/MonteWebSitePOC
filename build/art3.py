@@ -1,4 +1,6 @@
 """Zeichnungen (SVG) für die Entwürfe 6 bis 8. Licht kommt immer von links oben."""
+import json
+import os
 
 
 # ---------- Entwurf 6: Zahlenstangen ----------
@@ -118,78 +120,12 @@ def beet():
 
 # ---------- Entwurf 8: Material im Regal ----------
 
-def cub(x, y, w, h, d, front, side, top):
-    """Quader, x/y ist die linke untere vordere Ecke."""
-    dx, dy = d * .45, d * .32
-    return (f'<path d="M{x:.1f} {y:.1f}h{w:.1f}v{-h:.1f}h{-w:.1f}Z" fill="{front}"/>'
-            f'<path d="M{x+w:.1f} {y:.1f}l{dx:.1f} {-dy:.1f}v{-h:.1f}l{-dx:.1f} {dy:.1f}Z" fill="{side}"/>'
-            f'<path d="M{x:.1f} {y-h:.1f}l{dx:.1f} {-dy:.1f}h{w:.1f}l{-dx:.1f} {dy:.1f}Z" fill="{top}"/>')
+# Breite und Höhe der gerechneten 3D-Bilder (siehe render3d/material.py)
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "material", "groessen.json")) as _f:
+    MATERIAL = json.load(_f)
 
 
-def m_turm():
-    out, y = "", 200.0
-    for i in range(10, 0, -1):
-        s = i * 3.45
-        off = (10 - i) * 3.45 / 2
-        out += cub(8 + off, y - (10 - i) * .55, s, s, s, "#ef8fa9", "#c75f80", "#fbbccb")
-        y -= s
-    return '<svg viewBox="0 0 66 200" class="m">' + out + "</svg>"
-
-
-def m_globus():
-    return '''<svg viewBox="0 0 150 200" class="m"><defs><radialGradient id="gl" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="#8fd0ee"/><stop offset=".55" stop-color="#2f86c4"/><stop offset="1" stop-color="#174f86"/></radialGradient><clipPath id="gc"><circle cx="75" cy="84" r="62"/></clipPath></defs>
-<path d="M36 200q0-14 39-14t39 14Z" fill="#c98f55"/><path d="M75 186q39 0 39 14H92q0-10-17-14Z" fill="#a06b38"/><path d="M71 150h8v38h-8Z" fill="#a06b38"/>
-<path d="M112 22a74 74 0 0 1-37 136" fill="none" stroke="#d8a468" stroke-width="7" stroke-linecap="round"/>
-<circle cx="75" cy="84" r="62" fill="url(#gl)"/><g clip-path="url(#gc)"><path d="M58 70c8-5 20-3 27-1 7 1 13 2 16 7 3 6 6 9 13 10-3 8-13 12-14 20 0 8-4 14-9 19-5 6-11 5-13-2-2-8-5-13-4-20 0-6-4-8-11-7-8 1-14-5-13-13 0-5 3-10 8-13Z" fill="#d49a58"/>
-<path d="M62 60c-1-6 5-9 8-13-2-4 3-9 8-13 6-5 15-6 25-6 14 0 28 8 40 22v26c-9 2-18-2-23-7-7-4-11 2-18-1-5-3-9-5-13-3-5 3-9-4-14 0-4 2-8 0-13-5Z" fill="#c4854a"/><path d="M8 40c9-6 22-12 28-7 4 5-6 12-8 19-2 6-12 9-20 12ZM16 84c10 0 17 8 14 18-3 9-8 17-9 26L6 104Z" fill="#c4854a"/></g>
-<path d="M137 84A62 62 0 0 1 60 144Q118 134 121 42q16 18 16 42Z" fill="#0d2f55" opacity=".25"/></svg>'''
-
-
-def m_perlen():
-    def grid(x, y, nx, ny, r=5.2):
-        return "".join(f'<circle cx="{x+i*2*r+r:.1f}" cy="{y+j*2*r+r:.1f}" r="{r}"/>' for j in range(ny) for i in range(nx))
-    top = "".join(f'<circle cx="{8+i*10.4+5.2+(9-j)*3.6:.1f}" cy="{92-(9-j)*2.6:.1f}" r="5"/>' for j in range(10) for i in range(10))
-    side = "".join(f'<circle cx="{112+4+k*3.6:.1f}" cy="{96+j*10.4+5.2-k*2.6-2:.1f}" r="4.6"/>' for k in range(9, -1, -1) for j in range(10))
-    return ('<svg viewBox="0 0 230 200" class="m"><defs><radialGradient id="pe" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff0b0"/><stop offset=".45" stop-color="#efb630"/><stop offset="1" stop-color="#b87a10"/></radialGradient></defs>'
-            f'<g fill="#a86f10">{side}</g><g fill="#f7d675">{top}</g><g fill="url(#pe)">{grid(8, 96, 10, 10)}{grid(172, 96, 1, 10)}{grid(206, 189.6, 1, 1)}</g></svg>')
-
-
-def m_zylinder():
-    knobs = ""
-    for i in range(9):
-        r = 5 + i * .75
-        x = 18 + i * 21.5
-        knobs += (f'<ellipse cx="{x}" cy="138" rx="{r+3}" ry="{(r+3)*.36:.1f}" fill="#e9c490" stroke="#b98750" stroke-width="1.5"/>'
-                  f'<path d="M{x-2} 138v-10h4v10Z" fill="#a06b38"/><circle cx="{x}" cy="125" r="{4+i*.25}" fill="#b87a44"/><circle cx="{x-1.4}" cy="123.4" r="1.6" fill="#f3d7ae"/>')
-    return ('<svg viewBox="0 0 262 200" class="m">' + cub(4, 200, 206, 54, 28, "#e0b278", "#b98750", "#f1d2a3") + knobs +
-            '<path d="M224 196v-62h26v62q-13 7-26 0Z" fill="#e0b278"/><path d="M240 199v-64h10v61q-4 2-10 3Z" fill="#b98750"/><ellipse cx="237" cy="134" rx="13" ry="4.6" fill="#f1d2a3"/><path d="M235 134v-12h4v12Z" fill="#a06b38"/><circle cx="237" cy="118" r="6.5" fill="#b87a44"/><circle cx="235" cy="116" r="2" fill="#f3d7ae"/></svg>')
-
-
-def m_buchstaben():
-    def card(x, y, rot, col, dark, ch):
-        return (f'<g transform="translate({x} {y}) rotate({rot})"><path d="M0 0h84v-132H0Z" fill="{dark}" transform="translate(5 0)"/><path d="M0 0h84v-132H0Z" fill="{col}"/>'
-                f'<text x="42" y="-46" text-anchor="middle" font-family="\'Playwrite DE Grund\',cursive" font-size="64" fill="#fbeedd">{ch}</text></g>')
-    return ('<svg viewBox="0 0 224 200" class="m">' + card(12, 200, -5, "#d4526e", "#9c3049", "m")
-            + card(118, 195, 4, "#2f86c4", "#1b5a8c", "a") + "</svg>")
-
-
-def m_glocken():
-    out = ""
-    for i, base in enumerate(["#f6efe6", "#2a2026", "#f6efe6", "#f6efe6"]):
-        x = 30 + i * 54
-        r = 25 - i * 1.6
-        sh = "#cfc3b4" if base != "#2a2026" else "#120c10"
-        out += (f'<path d="M{x-20} 200v-10h40v10Z" fill="{base}"/><path d="M{x+6} 200v-10h14v10Z" fill="{sh}"/><path d="M{x-2} 190v-54h4v54Z" fill="#8d96a3"/>'
-                f'<path d="M{x-r} 142c0-{r*1.35:.0f} {r*.6:.0f}-{r*1.7:.0f} {r}-{r*1.7:.0f}s{r} {r*.35:.0f} {r} {r*1.7:.0f}q-{r} 7-{2*r} 0Z" fill="url(#gk)"/>'
-                f'<path d="M{x-r*.55:.0f} 128q1-14 9-19" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="{x}" cy="{142-r*1.7:.0f}" r="4" fill="#8d96a3"/>')
-    return ('<svg viewBox="0 0 222 200" class="m"><defs><linearGradient id="gk"><stop offset="0" stop-color="#eef2f6"/><stop offset=".5" stop-color="#b9c2cd"/><stop offset="1" stop-color="#747f8e"/></linearGradient></defs>' + out + "</svg>")
-
-
-BEAD = ["", "#d8322c", "#2f8f4e", "#ee8fb0", "#f0c02e", "#79c3e6", "#a084c9", "#f4efe8", "#8a5a38", "#1f4f9a", "#e2a522"]
-
-
-def beads(n):
-    """Perlenstäbchen in den Montessori-Farben: 1 rot, 2 grün, 3 rosa, 4 gelb … 10 gold."""
-    n = max(1, min(10, n))
-    c = "".join(f'<circle cx="{11+i*20}" cy="11" r="9.5" fill="{BEAD[n]}"/><circle cx="{8+i*20}" cy="8" r="2.6" fill="#fff" opacity=".75"/>' for i in range(n))
-    return f'<svg class="beads" viewBox="0 0 {n*20+2} 22" style="width:{n*20+2}px" aria-hidden="true"><path d="M2 11H{n*20}" stroke="#8b7355" stroke-width="2"/>{c}</svg>'
+def material(name):
+    """3D-Bild eines Materials. Dekorativ, denn der Name steht daneben."""
+    w, h = MATERIAL[name]
+    return f'<img class="m" src="../assets/material/{name}.webp" width="{w}" height="{h}" alt="">'
