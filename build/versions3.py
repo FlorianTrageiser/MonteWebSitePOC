@@ -269,8 +269,8 @@ def v8():
         "schule": f'<p>{e(PAGES["schule"]["lead"])}</p>{beadfacts([PAGES["schule"]["facts"][0], PAGES["schule"]["facts"][3]])}<p>{link("Schule ansehen", "schule", "btn")}</p>',
         "verein": f'<p>{e(PAGES["verein"]["lead"])}</p><p>Spenden für den Sozialfonds: <span class="iban">{d["iban"]}</span></p><p>{link("Verein ansehen", "verein", "btn")}</p>',
         "aufnahme": f'<p><strong>Krippe und Kindergarten</strong><br>Platz über das Portal vormerken: {link("Little Bird", LITTLE_BIRD)}</p><p><strong>Erste Klasse 2027/28</strong><br>Infoabend am {date(EVENTS[1])}, Anmeldeschluss am {date(EVENTS[2])}</p><p>{link("Alle Schritte und Unterlagen", "termine.html#aufnahme", "btn")}</p>',
-        "neues": '<ul class="short">' + "".join(f'<li>{link(n["title"], n["url"])}<br><small>{e(n["tag"])}, {e(n["date"])}</small></li>' for n in NEWS[:4]) + "</ul>",
-        "termine": '<ul class="short">' + "".join(f'<li><b>{date(x)}</b>, {e(x["time"])}<br>{e(x["title"])}</li>' for x in EVENTS[:4]) + f'</ul><p>{link("Alle Termine", "termine", "btn")}</p>',
+        "neues": '<ul class="short">' + "".join(f'<li>{link(n["title"], n["url"])}<br><small>{e(n["tag"])}, {e(n["date"])}</small></li>' for n in NEWS[:3]) + "</ul>",
+        "termine": '<ul class="short">' + "".join(f'<li><b>{date(x)}</b>, {e(x["time"])}<br>{e(x["title"])}</li>' for x in EVENTS[:3]) + f'</ul><p>{link("Alle Termine", "termine", "btn")}</p>',
     }
     shelf = "".join(f'<a href="#m-{k}" class="it i-{k}">{s}<span><b>{e(t)}</b><small>{e(m)}</small></span></a>' for k, t, m, s in items)
     mats = "".join(f'<article class="mat" id="m-{k}"><figure class="obj">{s}</figure><h2>{e(t)}</h2>{txt[k]}</article>' for k, t, m, s in items)
