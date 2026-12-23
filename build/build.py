@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Erzeugt
-  docs/            statische Vorschau (GitHub Pages) aller drei Entwürfe
-  themes/<name>/   je ein WordPress-Block-Theme pro Entwurf
+  docs/            statische Vorschau (GitHub Pages) aller Entwürfe
+  themes/<name>/   je ein WordPress-Block-Theme für die Entwürfe 1 bis 5
 
 Aufruf:  python3 build/build.py
 """
@@ -18,6 +18,11 @@ from content import PAGES  # noqa: E402
 from dsl import Ctx, R, esc  # noqa: E402
 from common import header, footer, subpage, termine_page, kontakt_page  # noqa: E402
 from versions import VERSIONS  # noqa: E402
+import versions3  # noqa: E402
+
+NEW = list(versions3.VERSIONS.values())  # Entwürfe 6 bis 8, nur Vorschau, noch ohne WordPress-Theme
+ALL = VERSIONS + NEW
+versions3.BAR[:] = [(v["slug"], v["name"]) for v in ALL]
 
 DOCS = os.path.join(ROOT, "docs")
 THEMES = os.path.join(ROOT, "themes")
@@ -112,9 +117,25 @@ def render_preview(v):
             f.write(doc)
 
 
+def render_new():
+    fonts = os.path.join(DOCS, "assets", "fonts")
+    shutil.copytree(os.path.join(HERE, "assets", "fonts"), fonts, dirs_exist_ok=True)
+    base = open(os.path.join(HERE, "css", "base3.css")).read()
+    for slug, render in versions3.RENDER.items():
+        out = os.path.join(DOCS, slug)
+        os.makedirs(out, exist_ok=True)
+        with open(os.path.join(out, "style.css"), "w") as f:
+            f.write(base + open(os.path.join(HERE, "css", f"{slug}.css")).read())
+        for key, doc in render().items():
+            with open(os.path.join(out, f"{key}.html"), "w") as f:
+                f.write(doc)
+
+
 def render_overview():
     cards = []
-    for i, v in enumerate(VERSIONS):
+    for i, v in enumerate(ALL):
+        dl = (f'<a class="ov-dl" href="downloads/{v["theme"]}.zip">WordPress-Theme herunterladen (.zip)</a>'
+              if v.get("theme") else "")
         sw = "".join(f'<i style="background:{col}"></i>' for col in v["swatch"])
         cards.append(f"""<div class="ov-item"><a class="ov-card" href="{v['slug']}/index.html">
   <span class="ov-thumb" aria-hidden="true"><iframe src="{v['slug']}/index.html" tabindex="-1" loading="lazy" scrolling="no" title="Vorschau {esc(v['name'])}"></iframe></span>
@@ -122,7 +143,7 @@ def render_overview():
   <span class="ov-name">{esc(v['name'])}</span><span class="ov-claim">{esc(v['claim'])}</span>
   <span class="ov-desc">{esc(v['desc'])}</span><span class="ov-sw">{sw}</span>
   <span class="ov-go">Ansehen →</span></span></a>
-  <a class="ov-dl" href="downloads/{v['theme']}.zip">WordPress-Theme herunterladen (.zip)</a></div>""")
+  {dl}</div>""")
     doc = f"""<!doctype html>
 <html lang="de">
 <head>
@@ -164,13 +185,13 @@ h1{{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:0;letter-spacing:-.02e
 <body>
 <div class="wrap">
 <header><img src="assets/logo-figuren.png" alt=""><h1>Neue Website für Montessori Erding</h1></header>
-<p class="intro">Fünf Entwürfe mit den echten Inhalten der heutigen Website. Jeder Entwurf hat eine Startseite
+<p class="intro">Acht Entwürfe mit den echten Inhalten der heutigen Website. Jeder Entwurf hat eine Startseite
 und Unterseiten für Kinderhaus, Schule, Verein, Termine und Kontakt. Einfach anklicken und durchklicken.</p>
 <div class="grid">
 {''.join(cards)}
 </div>
 <p class="note">Hinweis: Das sind Entwürfe zur Ansicht. Fotos werden von montessori-erding.de geladen,
-Termine und Texte bitte vor einer Veröffentlichung prüfen. Jeder Entwurf liegt auch als WordPress-Theme im Repository.</p>
+Termine und Texte bitte vor einer Veröffentlichung prüfen. Die Entwürfe 1 bis 5 liegen auch als WordPress-Theme im Repository.</p>
 </div>
 <script>
 function fit(){{document.querySelectorAll('.ov-thumb').forEach(t=>t.style.setProperty('--s',t.clientWidth/1366))}}
@@ -380,7 +401,7 @@ def render_404():
     B = "/MonteWebSitePOC"
     links = "".join(
         f'<a class="v" href="{B}/{v["slug"]}/index.html" data-v="{v["slug"]}">Entwurf {i + 1} · {esc(v["name"])}</a>'
-        for i, v in enumerate(VERSIONS))
+        for i, v in enumerate(ALL))
     doc = f"""<!doctype html>
 <html lang="de">
 <head>
@@ -437,6 +458,7 @@ def main():
         render_preview(v)
         render_theme(v)
         zip_theme(v)
+    render_new()
     render_overview()
     render_404()
     print("ok")
