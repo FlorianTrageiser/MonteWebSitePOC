@@ -183,3 +183,6 @@
   .v3 .hl{white-space:normal}
   .v3 .page-decor .d2,.v3 .page-decor .d3{display:none}
 }
+
+/* Lange Wörter in der schmalen Randspalte trennen */
+.v3 .aside-title{overflow-wrap:anywhere;hyphens:auto}

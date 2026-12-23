@@ -26,7 +26,3 @@ a:hover{text-decoration-thickness:2px}
 .top{flex-wrap:wrap}.top #nav ul{flex-direction:column;gap:0}.top #nav a{border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 .site{position:relative}
-/* Nur Vorschau */
-.demo{display:flex;gap:8px;align-items:center;overflow-x:auto;padding:8px 16px;background:#111;color:#ddd;font:500 13px/1.4 system-ui,sans-serif;white-space:nowrap}
-.demo>*{flex:none}.demo :first-child{margin-left:auto}.demo :last-child{margin-right:auto}
-.demo a{color:#fff;text-decoration:none;padding:3px 10px;border:1px solid #555;border-radius:99px}.demo a:hover{border-color:#fff}.demo a[aria-current]{background:#fff;color:#111}

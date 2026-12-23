@@ -21,8 +21,11 @@ from versions import VERSIONS  # noqa: E402
 import versions3  # noqa: E402
 import version9  # noqa: E402,F401  (meldet Entwurf 9 in versions3 an)
 
-NEW = list(versions3.VERSIONS.values())  # Entwürfe 6 bis 9
-ALL = VERSIONS + NEW
+NEW = list(versions3.VERSIONS.values())  # v6 bis v9
+# Reihenfolge und Nummern in Leiste und Übersicht: vom stärksten zum schwächsten Entwurf.
+# Die Adressen (v1 bis v9) bleiben davon unberührt.
+ORDER = ["v9", "v8", "v7", "v6", "v4", "v1", "v2", "v5", "v3"]
+ALL = sorted(VERSIONS + NEW, key=lambda v: ORDER.index(v["slug"]))
 versions3.BAR[:] = [(v["slug"], v["name"]) for v in ALL]
 
 DOCS = os.path.join(ROOT, "docs")
@@ -62,22 +65,7 @@ def header_tree(v, current):
     return header(current, extra)
 
 
-DEMO_CSS = """
-.demo-bar{position:relative;z-index:50;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:center;
- padding:.45rem 1rem;background:#111;color:#eee;font:500 13px/1.4 system-ui,-apple-system,sans-serif}
-.demo-bar a{color:#fff;text-decoration:none;padding:.15rem .55rem;border-radius:99px;border:1px solid #444}
-.demo-bar a[aria-current]{background:#fff;color:#111;border-color:#fff}
-.demo-bar a:hover{border-color:#fff}
-.demo-bar .demo-label{opacity:.75}
-"""
-
-
-def demo_bar(v):
-    links = " ".join(
-        f'<a href="../{o["slug"]}/index.html"{" aria-current=true" if o is v else ""}>{i + 1} · {o["name"]}</a>'
-        for i, o in enumerate(VERSIONS))
-    return (f'<div class="demo-bar"><span class="demo-label">Entwurf zur Ansicht – Montessori Erding</span>'
-            f'{links}<a href="../index.html">Übersicht</a></div>')
+DEMO_CSS = open(os.path.join(HERE, "css", "bar.css")).read()
 
 
 def render_preview(v):
@@ -105,7 +93,7 @@ def render_preview(v):
 </head>
 <body class="{v['slug']} page-{key}">
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
-{demo_bar(v)}
+{versions3.demo_bar(v["slug"])}
 {R(header_tree(v, key), c)}
 <main id="main">
 {body}
@@ -126,7 +114,7 @@ def render_new():
         out = os.path.join(DOCS, slug)
         os.makedirs(out, exist_ok=True)
         with open(os.path.join(out, "style.css"), "w") as f:
-            f.write(base + open(os.path.join(HERE, "css", f"{slug}.css")).read())
+            f.write(base + DEMO_CSS + open(os.path.join(HERE, "css", f"{slug}.css")).read())
         for key, doc in render().items():
             with open(os.path.join(out, f"{key}.html"), "w") as f:
                 f.write(doc)
@@ -415,7 +403,7 @@ THEME_CSS = """
 
 
 def render_theme3(v):
-    """WordPress-Theme für einen der Entwürfe 6 bis 9."""
+    """WordPress-Theme für einen der Entwürfe v6 bis v9."""
     slug, name = v["theme"], v["name"]
     tdir = os.path.join(THEMES, slug)
     if os.path.exists(tdir):
@@ -424,7 +412,7 @@ def render_theme3(v):
         os.makedirs(os.path.join(tdir, sub))
     w = lambda p, s: open(os.path.join(tdir, p), "w").write(s)  # noqa: E731
     parts = versions3.wp_parts(v["slug"])
-    css = open(os.path.join(HERE, "css", "base3.css")).read().split("/* Nur Vorschau */")[0]
+    css = open(os.path.join(HERE, "css", "base3.css")).read()
     css += open(os.path.join(HERE, "css", f'{v["slug"]}.css')).read()
     faces = "".join(f"@font-face{{font-family:'{n}';src:url(assets/fonts/{f}.woff2) format('woff2');font-weight:{g};font-display:swap}}\n"
                     for n, f, g in v["fonts"])

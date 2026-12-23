@@ -417,6 +417,9 @@ h2{font-size:clamp(2rem,4vw,3.3rem)}
   .page-decor .d2,.page-decor .d3{display:none}
 }
 
+/* Lange Wörter in der schmalen Randspalte trennen */
+.aside-title{overflow-wrap:anywhere;hyphens:auto}
+
 /* WordPress-Anpassungen */
 .wp-site-blocks{padding:0}
 .wp-site-blocks > * + *{margin-block-start:0}

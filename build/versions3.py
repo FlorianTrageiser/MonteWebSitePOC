@@ -110,7 +110,9 @@ BAR = []  # (kürzel, name) aller Entwürfe, gesetzt von build.py
 def demo_bar(v):
     return ('<div class="demo"><span>Entwurf zur Ansicht</span>' + "".join(
         f'<a href="../{s}/index.html"{" aria-current=true" if s == v else ""}>{i} · {e(n)}</a>' for i, (s, n) in enumerate(BAR, 1))
-        + '<a href="../index.html">Übersicht</a></div>')
+        + '<a href="../index.html">Übersicht</a></div>'
+        # Auf schmalen Bildschirmen den aktuellen Entwurf in der Leiste sichtbar machen
+        + '<script>{const d=document.querySelector(".demo"),a=d.querySelector("[aria-current]");d.scrollLeft=a.offsetLeft-(d.clientWidth-a.offsetWidth)/2}</script>')
 
 
 def page(v, slug, title, body, foot=""):
