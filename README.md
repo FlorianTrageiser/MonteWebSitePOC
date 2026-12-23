@@ -10,7 +10,7 @@ gebaut mit den echten Inhalten der heutigen Seite.
 | 1 · Hand in Hand | verbindet Atelier, Kompass und Wurzeln | [öffnen](https://floriantrageiser.github.io/MonteWebSitePOC/v9/index.html) | `themes/montessori-hand-in-hand` |
 | 2 · Regal | spielerisch, Material zum Auswählen | [öffnen](https://floriantrageiser.github.io/MonteWebSitePOC/v8/index.html) | `themes/montessori-regal` |
 | 3 · Ein Tag | erzählend & gezeichnet | [öffnen](https://floriantrageiser.github.io/MonteWebSitePOC/v7/index.html) | `themes/montessori-ein-tag` |
-| 4 · Zahlenstangen | kräftig & plakativ | [öffnen](https://floriantrageiser.github.io/MonteWebSitePOC/v6/index.html) | `themes/montessori-zahlenstangen` |
+| 4 · Zahlenstangen | klar & grafisch | [öffnen](https://floriantrageiser.github.io/MonteWebSitePOC/v6/index.html) | `themes/montessori-zahlenstangen` |
 | 5 · Atelier | ruhig & redaktionell, Menü links | [öffnen](https://floriantrageiser.github.io/MonteWebSitePOC/v4/index.html) | `themes/montessori-atelier` |
 | 6 · Wurzeln | natürlich & warm | [öffnen](https://floriantrageiser.github.io/MonteWebSitePOC/v1/index.html) | `themes/montessori-wurzeln` |
 | 7 · Kompass | klar & modern | [öffnen](https://floriantrageiser.github.io/MonteWebSitePOC/v2/index.html) | `themes/montessori-kompass` |

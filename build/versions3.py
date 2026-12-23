@@ -13,9 +13,9 @@ LOGO = "../assets/logo-figuren.png"
 MONTHS = {"Jan": "Januar", "Feb": "Februar", "Mär": "März"}
 
 VERSIONS = {
-    "v6": {"slug": "v6", "theme": "montessori-zahlenstangen", "name": "Zahlenstangen", "claim": "Kräftig & plakativ",
-           "desc": "Zehn rot-blaue Zahlenstangen, eine für jeden Jahrgang, in den Farben des Logos. Große Flächen, große Zahlen, sehr klare Wege.",
-           "swatch": ["#ffffff", "#10203a", "#e2231a", "#0a4f9e"],
+    "v6": {"slug": "v6", "theme": "montessori-zahlenstangen", "name": "Zahlenstangen", "claim": "Klar & grafisch",
+           "desc": "Zehn rot-blaue Zahlenstangen, eine für jeden Jahrgang. Helle Flächen, große Zahlen, sehr klare Wege.",
+           "swatch": ["#c4473a", "#33618f", "#f8e3dc", "#dce8f2"],
            "fonts": [("Gabarito", "gabarito", "400 900")]},
     "v7": {"slug": "v7", "theme": "montessori-ein-tag", "name": "Ein Tag", "claim": "Erzählend & gezeichnet",
            "desc": "Die Startseite führt vom Morgen bis zum Abend durch Kinderhaus und Schule. Unten wandert die Sonne mit und dient als Menü.",

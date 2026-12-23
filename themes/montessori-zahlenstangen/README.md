@@ -1,6 +1,6 @@
-# Montessori Erding – Zahlenstangen (Kräftig & plakativ)
+# Montessori Erding – Zahlenstangen (Klar & grafisch)
 
-Zehn rot-blaue Zahlenstangen, eine für jeden Jahrgang, in den Farben des Logos. Große Flächen, große Zahlen, sehr klare Wege.
+Zehn rot-blaue Zahlenstangen, eine für jeden Jahrgang. Helle Flächen, große Zahlen, sehr klare Wege.
 
 ## Installation
 

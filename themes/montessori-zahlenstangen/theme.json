@@ -13,17 +13,37 @@
         {
           "slug": "red",
           "name": "Red",
-          "color": "#e2231a"
+          "color": "#c4473a"
         },
         {
           "slug": "blue",
           "name": "Blue",
-          "color": "#0a4f9e"
+          "color": "#33618f"
+        },
+        {
+          "slug": "red2",
+          "name": "Red2",
+          "color": "#a8392e"
+        },
+        {
+          "slug": "blue2",
+          "name": "Blue2",
+          "color": "#284e75"
+        },
+        {
+          "slug": "rose",
+          "name": "Rose",
+          "color": "#f8e3dc"
+        },
+        {
+          "slug": "sky",
+          "name": "Sky",
+          "color": "#dce8f2"
         },
         {
           "slug": "ink",
           "name": "Ink",
-          "color": "#10203a"
+          "color": "#1b2a3f"
         },
         {
           "slug": "focus",
