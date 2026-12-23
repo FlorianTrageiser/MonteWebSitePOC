@@ -47,7 +47,6 @@
   .v4 .side .wp-block-navigation-item__content:hover{color:var(--signal)}
   .v4 .side .header-cta{margin-bottom:1.4rem}
   .v4 .side .header-cta .wp-block-button__link{width:100%}
-  .v4 .demo-bar{margin-left:var(--side)}
 }
 @media (max-width:1020px){
   .v4 .site-header.side{border-bottom:1px solid var(--line)}

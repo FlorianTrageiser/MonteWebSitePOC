@@ -86,7 +86,9 @@ def landscape(mode="morgen", box=None, cls="scene", label=""):
                    f'<path d="M{1230+i*46} 838q24-52 {70-i*4}-80" stroke="#7fc05f" stroke-width="7" stroke-dasharray="1 15" stroke-linecap="round" fill="none"/>' for i in range(6)) if not lit else ""
     aria = f'role="img" aria-label="{label}"' if label else 'aria-hidden="true"'
     ident = f"land-{mode}"
-    wings = f'<use href="#{ident}" transform="translate(1 0) scale(-1 1)"/><use href="#{ident}" transform="translate(3199 0) scale(-1 1)"/>' if not box else ""
+# Jede Ebene überlappt etwas weiter als die dahinter, damit keine Nahtlinie sichtbar wird.
+    wings = "".join(f'<use href="#{ident}{part}" transform="translate({x} 0) scale(-1 1)"/>'
+                    for n, part in enumerate(("", "-vorn", "-nah"), 1) for x in (2 * n, 3200 - 2 * n)) if not box else ""
     view = f'viewBox="{box}" preserveAspectRatio="xMidYMax slice"' if box else 'viewBox="700 0 200 900" preserveAspectRatio="xMidYMax meet"'
     return f'''<svg class="{cls}" {view} {aria}>
 <circle cx="{sx}" cy="{sy}" r="150" fill="{p['glow']}" opacity=".45"/><circle cx="{sx}" cy="{sy}" r="78" fill="{p['sun']}"/><g id="{ident}">{stars}
@@ -101,7 +103,7 @@ def landscape(mode="morgen", box=None, cls="scene", label=""):
 <path d="M672 710Q690 750 790 760T1010 700H1032Q1010 770 860 790T640 900H470Q560 800 690 778T650 710Z" fill="{p['path']}"/>
 {kids}{bus(1130, 742, .8) if not lit else ''}
 <path d="M0 800Q180 750 420 800T860 872Q1200 770 1600 790V901H0Z" fill="{p['h4']}" id="{ident}-nah"/>
-{wings}{wings.replace(ident, ident + "-vorn")}{wings.replace(ident, ident + "-nah")}
+{wings}
 {beds}{tree(120, 826, 1.9, ta, tb)}{tree(236, 846, 1.35, ta, tb)}{tree(1528, 830, 1.8, ta, tb)}
 </svg>'''
 

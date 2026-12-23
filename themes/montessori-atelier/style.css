@@ -280,7 +280,6 @@ h1 em,h2 em{font-style:italic;color:var(--signal)}
   .side .wp-block-navigation-item__content:hover{color:var(--signal)}
   .side .header-cta{margin-bottom:1.4rem}
   .side .header-cta .wp-block-button__link{width:100%}
-  .demo-bar{margin-left:var(--side)}
 }
 @media (max-width:1020px){
   .site-header.side{border-bottom:1px solid var(--line)}
