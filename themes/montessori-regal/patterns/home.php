@@ -117,10 +117,6 @@
 
 <!-- wp:list-item -->
 <li><a href="https://montessori-erding.de/schule/neuigkeiten/">30 Jahre Montessori-Volksschule Aufkirchen</a><br/><small>Schule, Juli 2024</small></li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><a href="https://montessori-erding.de/verein/markt-der-kuenste/">Markt der Künste 2026</a><br/><small>Verein, 25. Oktober 2026</small></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></article>
 <!-- /wp:group -->
@@ -142,10 +138,6 @@
 
 <!-- wp:list-item -->
 <li><b>3. Februar</b>, ganztägig<br/>Anmeldeschluss erste Klasse 2027/28</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><b>6. Februar</b>, 10 – 13 Uhr<br/>Tag der offenen Tür im Kinderhaus</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 <!-- wp:paragraph -->

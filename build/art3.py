@@ -64,8 +64,11 @@ def bus(x, y, s=1):
             '<g fill="#22305a"><circle cx="30" cy="-8" r="11"/><circle cx="112" cy="-8" r="11"/></g><g fill="#fff"><circle cx="30" cy="-8" r="4"/><circle cx="112" cy="-8" r="4"/></g></g>')
 
 
-def landscape(mode="morgen", box="0 0 1600 900", cls="scene", label=""):
-    """Landschaft mit Kinderhaus und Schule. mode: morgen, tag, abend."""
+def landscape(mode="morgen", box=None, cls="scene", label=""):
+    """Landschaft mit Kinderhaus und Schule. mode: morgen, tag, abend.
+
+    Ohne box richtet sich die Größe nur nach der Höhe. Links und rechts läuft die
+    Landschaft gespiegelt weiter, damit sie auch breite Bildschirme füllt."""
     p = {
         "morgen": dict(alp="#e3a99c", alp2="#d08f92", snow="#fff0e2", h1="#b9c78a", h2="#8fb972", h3="#67a45d", h4="#3b7846", path="#f8dfae", sun="#fff3c9", glow="#ffe2a0"),
         "tag": dict(alp="#9cc7de", alp2="#7fb2cf", snow="#ffffff", h1="#bcd98a", h2="#93c86f", h3="#66ae5c", h4="#45955a", path="#f9e6bb", sun="#fff7cf", glow="#fff0a8"),
@@ -82,19 +85,23 @@ def landscape(mode="morgen", box="0 0 1600 900", cls="scene", label=""):
     beds = "".join(f'<path d="M{1230+i*46} 842q24-52 {70-i*4}-82" stroke="#6b4a35" stroke-width="15" fill="none" stroke-linecap="round"/>'
                    f'<path d="M{1230+i*46} 838q24-52 {70-i*4}-80" stroke="#7fc05f" stroke-width="7" stroke-dasharray="1 15" stroke-linecap="round" fill="none"/>' for i in range(6)) if not lit else ""
     aria = f'role="img" aria-label="{label}"' if label else 'aria-hidden="true"'
-    return f'''<svg class="{cls}" viewBox="{box}" preserveAspectRatio="xMidYMax slice" {aria}>
-<circle cx="{sx}" cy="{sy}" r="150" fill="{p['glow']}" opacity=".45"/><circle cx="{sx}" cy="{sy}" r="78" fill="{p['sun']}"/>{stars}
+    ident = f"land-{mode}"
+    wings = f'<use href="#{ident}" transform="translate(1 0) scale(-1 1)"/><use href="#{ident}" transform="translate(3199 0) scale(-1 1)"/>' if not box else ""
+    view = f'viewBox="{box}" preserveAspectRatio="xMidYMax slice"' if box else 'viewBox="700 0 200 900" preserveAspectRatio="xMidYMax meet"'
+    return f'''<svg class="{cls}" {view} {aria}>
+<circle cx="{sx}" cy="{sy}" r="150" fill="{p['glow']}" opacity=".45"/><circle cx="{sx}" cy="{sy}" r="78" fill="{p['sun']}"/><g id="{ident}">{stars}
 <path d="M0 520L90 440L150 474L262 380L330 446L420 402L520 476L640 392L716 452L820 370L930 458L1030 410L1120 470L1236 392L1340 464L1440 412L1600 500V640H0Z" fill="{p['alp']}"/>
 <path d="M262 380L330 446L300 440L282 456L262 424L236 444L214 420ZM820 370L880 418L850 414L832 436L812 408L786 424L772 409ZM1236 392L1290 430L1258 428L1240 448L1220 422L1196 419ZM640 392L678 422L652 420L636 436L618 414L606 415Z" fill="{p['snow']}"/>
 <path d="M0 540Q200 470 420 530T860 510T1260 530T1600 500V700H0Z" fill="{p['alp2']}" opacity=".55"/>
 <path d="M0 590Q260 520 560 580T1120 560T1600 570V760H0Z" fill="{p['h1']}"/>
-<path d="M0 660Q180 600 460 640T980 640T1600 620V900H0Z" fill="{p['h2']}"/>
+<path d="M0 660Q180 600 460 640T980 640T1600 620V900H0Z" fill="{p['h2']}"/></g>
 {tree(352, 668, .9, ta, tb)}{tree(398, 700, 1.15, ta, tb)}{tree(806, 672, .8, ta, tb)}{tree(1262, 676, 1.0, ta, tb)}{tree(1316, 700, 1.25, ta, tb)}
 {kinderhaus(lit)}{schule(lit)}
-<path d="M0 740Q300 690 640 712T1240 700T1600 720V900H0Z" fill="{p['h3']}"/>
+<g id="{ident}-vorn"><path d="M0 740Q300 690 640 712T1240 700T1600 720V900H0Z" fill="{p['h3']}"/></g>
 <path d="M672 710Q690 750 790 760T1010 700H1032Q1010 770 860 790T640 900H470Q560 800 690 778T650 710Z" fill="{p['path']}"/>
 {kids}{bus(1130, 742, .8) if not lit else ''}
-<path d="M0 800Q180 750 420 800T860 872Q1200 770 1600 790V901H0Z" fill="{p['h4']}"/>
+<path d="M0 800Q180 750 420 800T860 872Q1200 770 1600 790V901H0Z" fill="{p['h4']}" id="{ident}-nah"/>
+{wings}{wings.replace(ident, ident + "-vorn")}{wings.replace(ident, ident + "-nah")}
 {beds}{tree(120, 826, 1.9, ta, tb)}{tree(236, 846, 1.35, ta, tb)}{tree(1528, 830, 1.8, ta, tb)}
 </svg>'''
 
