@@ -23,7 +23,7 @@ VERSIONS = {
            "fonts": [("Young Serif", "young-serif", "400"), ("Nunito Sans", "nunito-sans", "400 800")]},
     "v8": {"slug": "v8", "theme": "montessori-regal", "name": "Regal", "claim": "Spielerisch & zum Anfassen",
            "desc": "Besucher nehmen ein Montessori-Material aus dem Regal, und auf dem Teppich daneben erscheint das Thema. Überschriften in Schulschrift.",
-           "swatch": ["#dde2d8", "#e6d9c4", "#40574b", "#8fa5a6"],
+           "swatch": ["#4b1836", "#edcd9e", "#ef8fa9", "#f0b93a"],
            "fonts": [("Playwrite DE Grund", "playwrite-de-grund", "100 400"), ("Atkinson Hyperlegible Next", "atkinson-next", "400 800")]},
 }
 
