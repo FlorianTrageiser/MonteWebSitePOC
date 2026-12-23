@@ -305,6 +305,7 @@ def v8():
 
 
 RENDER = {"v6": v6, "v7": v7, "v8": v8}
+FOOT = {"v7": lambda: a.landscape("abend")}  # Zeichnung über dem Fuß
 
 
 def wp_parts(v):
@@ -313,6 +314,6 @@ def wp_parts(v):
     CAPTURE = {}
     RENDER[v]()
     pages, CAPTURE = CAPTURE, None
-    scene = a.landscape("abend") if v == "v7" else ""
+    scene = FOOT.get(v, str)()
     return {"pages": {k: blocks.convert(h) for k, h in pages.items()},
             "header": blocks.header(NAV), "footer": blocks.convert(footer(scene)), "js": JS[""] + "\n" + JS[v] + "\n"}

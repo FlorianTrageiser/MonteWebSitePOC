@@ -19,8 +19,9 @@ from dsl import Ctx, R, esc  # noqa: E402
 from common import header, footer, subpage, termine_page, kontakt_page  # noqa: E402
 from versions import VERSIONS  # noqa: E402
 import versions3  # noqa: E402
+import version9  # noqa: E402,F401  (meldet Entwurf 9 in versions3 an)
 
-NEW = list(versions3.VERSIONS.values())  # Entwürfe 6 bis 8
+NEW = list(versions3.VERSIONS.values())  # Entwürfe 6 bis 9
 ALL = VERSIONS + NEW
 versions3.BAR[:] = [(v["slug"], v["name"]) for v in ALL]
 
@@ -185,7 +186,7 @@ h1{{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:0;letter-spacing:-.02e
 <body>
 <div class="wrap">
 <header><img src="assets/logo-figuren.png" alt=""><h1>Neue Website für Montessori Erding</h1></header>
-<p class="intro">Acht Entwürfe mit den echten Inhalten der heutigen Website. Jeder Entwurf hat eine Startseite
+<p class="intro">Neun Entwürfe mit den echten Inhalten der heutigen Website. Jeder Entwurf hat eine Startseite
 und Unterseiten für Kinderhaus, Schule, Verein, Termine und Kontakt. Einfach anklicken und durchklicken.</p>
 <div class="grid">
 {''.join(cards)}
@@ -414,7 +415,7 @@ THEME_CSS = """
 
 
 def render_theme3(v):
-    """WordPress-Theme für einen der Entwürfe 6 bis 8."""
+    """WordPress-Theme für einen der Entwürfe 6 bis 9."""
     slug, name = v["theme"], v["name"]
     tdir = os.path.join(THEMES, slug)
     if os.path.exists(tdir):
