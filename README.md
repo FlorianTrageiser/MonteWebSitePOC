@@ -1,6 +1,6 @@
 # Montessori Erding – Website-Entwürfe
 
-Acht Entwürfe für eine neue Website von [montessori-erding.de](https://montessori-erding.de),
+Neun Entwürfe für eine neue Website von [montessori-erding.de](https://montessori-erding.de),
 gebaut mit den echten Inhalten der heutigen Seite.
 
 **Ansehen:** https://floriantrageiser.github.io/MonteWebSitePOC/
@@ -15,6 +15,7 @@ gebaut mit den echten Inhalten der heutigen Seite.
 | 6 · Zahlenstangen | kräftig & plakativ | [öffnen](https://floriantrageiser.github.io/MonteWebSitePOC/v6/index.html) | `themes/montessori-zahlenstangen` |
 | 7 · Ein Tag | erzählend & gezeichnet | [öffnen](https://floriantrageiser.github.io/MonteWebSitePOC/v7/index.html) | `themes/montessori-ein-tag` |
 | 8 · Regal | spielerisch, Material zum Auswählen | [öffnen](https://floriantrageiser.github.io/MonteWebSitePOC/v8/index.html) | `themes/montessori-regal` |
+| 9 · Hand in Hand | verbindet Atelier, Kompass und Wurzeln | [öffnen](https://floriantrageiser.github.io/MonteWebSitePOC/v9/index.html) | `themes/montessori-hand-in-hand` |
 
 Jeder Entwurf hat Startseite, Kinderhaus, Schule, Verein, Termine & Aufnahme und Kontakt.
 
@@ -26,7 +27,7 @@ docs/       erzeugte Vorschau für GitHub Pages (+ Theme-ZIPs in docs/downloads)
 themes/     erzeugte WordPress-Block-Themes (eins pro Entwurf)
 ```
 
-Entwürfe 6 bis 8 stehen in `versions3.py` und `art3.py`, `blocks.py` übersetzt sie in WordPress-Blöcke.
+Entwürfe 6 bis 8 stehen in `versions3.py` und `art3.py`, Entwurf 9 in `version9.py`. `blocks.py` übersetzt sie in WordPress-Blöcke.
 Die 3D-Bilder im Entwurf 8 entstehen in `build/render3d`; Schriften liegen in `build/assets/fonts`
 (SIL Open Font License) und werden ohne Google-Server geladen.
 
